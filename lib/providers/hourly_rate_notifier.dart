@@ -7,25 +7,17 @@ class HourlyRateNotifier extends Notifier<int> {
 
   @override
   int build() {
-    return userData.get("hourlyRate");
+    return userData.get("hourlyRate", defaultValue: 0);
   }
 
   Future<void> updateHourlyRate(int value) async {
-    if (value > 0) {
-      await userData.put("hourlyRate", value);
-      state = userData.get("hourlyRate");
-    }
+    if (value < 0) return;
+
+    await userData.put("hourlyRate", value);
+    state = value;
   }
 }
 
 final hourlyRateProvider = NotifierProvider<HourlyRateNotifier, int>(() {
   return HourlyRateNotifier(Hive.box('userData'));
 });
-
-/*
-final hourlyRateProvider = StateNotifierProvider<HourlyRateNotifier, int>((
-  ref,
-) {
-  return HourlyRateNotifier(Hive.box("userData"));
-});
-*/

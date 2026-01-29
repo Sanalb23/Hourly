@@ -29,7 +29,6 @@ class TimeEntriesNotifier extends Notifier<Set<int>> {
   TimeEntry getTimeEntry(int key) => entriesBox.get(key)!;
 }
 
-//timeEntriesBox
 final entriesProvider = NotifierProvider<TimeEntriesNotifier, Set<int>>(() {
   return TimeEntriesNotifier(Hive.box("timeEntriesBox"));
 });
