@@ -1,10 +1,14 @@
-import 'package:flutter_riverpod/legacy.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/adapters.dart';
 
-class HourlyRateNotifier extends StateNotifier<int> {
+class HourlyRateNotifier extends Notifier<int> {
   final Box userData;
-  HourlyRateNotifier(this.userData)
-    : super(userData.get("hourlyRate", defaultValue: 0));
+  HourlyRateNotifier(this.userData);
+
+  @override
+  int build() {
+    return userData.get("hourlyRate");
+  }
 
   Future<void> updateHourlyRate(int value) async {
     if (value > 0) {
@@ -14,8 +18,14 @@ class HourlyRateNotifier extends StateNotifier<int> {
   }
 }
 
+final hourlyRateProvider = NotifierProvider<HourlyRateNotifier, int>(() {
+  return HourlyRateNotifier(Hive.box('userData'));
+});
+
+/*
 final hourlyRateProvider = StateNotifierProvider<HourlyRateNotifier, int>((
   ref,
 ) {
   return HourlyRateNotifier(Hive.box("userData"));
 });
+*/
