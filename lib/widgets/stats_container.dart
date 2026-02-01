@@ -1,0 +1,50 @@
+import 'package:flutter/material.dart';
+import 'package:hourly/common/app_border_radius.dart';
+import 'package:hourly/common/app_colors.dart';
+import 'package:hourly/common/app_icons/small_icon.dart';
+import 'package:hourly/common/app_spacing.dart';
+import 'package:hourly/common/app_styles.dart';
+import 'package:hourly/common/extensions/theme_extensions.dart';
+
+class StatsContainer extends StatelessWidget {
+  final Widget content;
+  final String title;
+  final IconData icon;
+  final Color? color;
+  final CrossAxisAlignment? alignment;
+
+  const StatsContainer({
+    super.key,
+    required this.content,
+    required this.title,
+    required this.icon,
+    this.color,
+    this.alignment,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: AppStyles.xxlPadding,
+      height: 150,
+      decoration: BoxDecoration(
+        borderRadius: AppBorderRadius.cardRadius,
+        color: color ?? AppColors.surface2,
+      ),
+      child: Column(
+        crossAxisAlignment: alignment ?? CrossAxisAlignment.start,
+        children: [
+          Row(
+            spacing: AppSpacing.sSpacing,
+            children: [
+              SmallIcon(icon: icon),
+              Text(title, style: context.tt.labelLarge),
+            ],
+          ),
+          Spacer(),
+          content,
+        ],
+      ),
+    );
+  }
+}

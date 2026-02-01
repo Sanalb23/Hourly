@@ -1,4 +1,8 @@
+import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:hourly/common/app_border_radius.dart';
+import 'package:hourly/common/app_colors.dart';
 import 'package:hourly/common/app_spacing.dart';
 
 class AppStyles {
@@ -11,4 +15,44 @@ class AppStyles {
   static const EdgeInsets lPadding = EdgeInsets.all(AppSpacing.lSpacing);
   static const EdgeInsets xlPadding = EdgeInsets.all(AppSpacing.xlSpacing);
   static const EdgeInsets xxlPadding = EdgeInsets.all(AppSpacing.xxlSpacing);
+
+  static const Duration animationsDuration = Duration(milliseconds: 200);
+
+  static final textTheme = TextTheme(
+    displayMedium: GoogleFonts.roboto(
+      fontSize: 30,
+      fontWeight: FontWeight.w700,
+      color: AppColors.titleText,
+    ),
+    titleLarge: GoogleFonts.roboto(
+      fontSize: 20,
+      fontWeight: FontWeight.w700,
+      color: AppColors.titleText,
+    ),
+    titleMedium: GoogleFonts.roboto(
+      fontSize: 18,
+      fontWeight: FontWeight.w600,
+      color: AppColors.textPrimary,
+    ),
+    bodyLarge: GoogleFonts.roboto(
+      fontSize: 16,
+      fontWeight: FontWeight.w400,
+      color: AppColors.textPrimary,
+    ),
+    labelLarge: GoogleFonts.roboto(
+      fontSize: 14,
+      fontWeight: FontWeight.w700,
+      color: AppColors.textSecondary,
+    ),
+  );
+
+  static final subTheme = FlexSubThemesData(
+    inputDecoratorRadius: AppBorderRadius.buttonRadiusValue,
+    inputDecoratorIsFilled: true,
+    inputDecoratorBorderType: FlexInputBorderType.outline,
+    inputDecoratorUnfocusedHasBorder: false,
+
+    cardRadius: AppBorderRadius.cardRadiusValue,
+    dialogRadius: AppBorderRadius.cardRadiusValue,
+  );
 }

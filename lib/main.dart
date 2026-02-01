@@ -4,9 +4,10 @@ import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:hourly/common/app_border_radius.dart';
 import 'package:hourly/common/app_colors.dart';
+import 'package:hourly/common/app_styles.dart';
 import 'package:hourly/models/time_entry.dart';
+import 'package:hourly/screens/home_screen.dart';
 import 'package:path_provider/path_provider.dart';
 
 void main() async {
@@ -34,19 +35,17 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       theme: FlexThemeData.dark(
         scheme: FlexScheme.blackWhite,
+        appBarBackground: AppColors.surface2,
         scaffoldBackground: AppColors.background,
         dialogBackground: AppColors.surface1,
-        subThemesData: FlexSubThemesData(
-          inputDecoratorRadius: AppBorderRadius.buttonRadiusValue,
-          cardRadius: AppBorderRadius.cardRadiusValue,
-          dialogRadius: AppBorderRadius.cardRadiusValue,
-        ),
+        subThemesData: AppStyles.subTheme,
+        textTheme: AppStyles.textTheme,
       ),
 
-      themeAnimationDuration: const Duration(milliseconds: 200),
+      themeAnimationDuration: AppStyles.animationsDuration,
       themeAnimationCurve: Curves.easeInOut,
 
-      home: Scaffold(body: null),
+      home: const HomeScreen(),
     );
   }
 }
