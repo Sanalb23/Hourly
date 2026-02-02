@@ -26,6 +26,11 @@ class TimeEntriesNotifier extends Notifier<Set<int>> {
     state = {...entriesBox.keys.cast<int>()};
   }
 
+  Future<void> clearAllEntries() async {
+    await entriesBox.clear();
+    state = {};
+  }
+
   TimeEntry getTimeEntry(int key) => entriesBox.get(key)!;
 }
 

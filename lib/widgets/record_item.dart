@@ -56,7 +56,12 @@ class RecordItem extends ConsumerWidget {
                 ),
               ),
               IconButton(
-                onPressed: () {},
+                onPressed: () => _showDeleteConfirmationDialog(
+                  context,
+                  () => ref
+                      .read(entriesProvider.notifier)
+                      .removeTimeEntry(entryKey),
+                ),
                 icon: StandardIcon(
                   icon: Icons.delete_outline_rounded,
                   color: AppColors.accentDestructive,
@@ -68,4 +73,42 @@ class RecordItem extends ConsumerWidget {
       ),
     );
   }
+}
+
+Future<void> _showDeleteConfirmationDialog(
+  BuildContext context,
+  VoidCallback onConfirm,
+) {
+  return showDialog<void>(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text('Delete Record', style: context.tt.titleMedium),
+        content: Text(
+          'Are you sure you want to delete this record?',
+          style: context.tt.bodyLarge,
+        ),
+        actions: [
+          TextButton(
+            child: Text('Cancel', style: context.tt.labelLarge),
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+          ),
+          TextButton(
+            child: Text(
+              'Delete',
+              style: context.tt.labelLarge!.copyWith(
+                color: AppColors.accentDestructive,
+              ),
+            ),
+            onPressed: () {
+              onConfirm();
+              Navigator.of(context).pop();
+            },
+          ),
+        ],
+      );
+    },
+  );
 }

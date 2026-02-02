@@ -42,29 +42,40 @@ class RecordsSection extends StatelessWidget {
                     ],
                   ),
                 ),
-                TextButton(
-                  onPressed: () {},
-                  child: Row(
-                    children: [
-                      StandardIcon(
-                        icon: Icons.delete_rounded,
-                        color: AppColors.accentDestructive,
-                      ),
-                      Text(
-                        "Clear All",
-                        style: context.tt.labelLarge!.copyWith(
-                          color: AppColors.accentDestructive,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                _ClearAllButton(),
               ],
             ),
           ],
         ),
         Expanded(child: _RecordsList()),
       ],
+    );
+  }
+}
+
+class _ClearAllButton extends ConsumerWidget {
+  const _ClearAllButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return TextButton(
+      onPressed: () => _showDeleteAllConfirmationDialog(context, () {
+        ref.read(entriesProvider.notifier).clearAllEntries();
+      }),
+      child: Row(
+        children: [
+          StandardIcon(
+            icon: Icons.delete_rounded,
+            color: AppColors.accentDestructive,
+          ),
+          Text(
+            "Clear All",
+            style: context.tt.labelLarge!.copyWith(
+              color: AppColors.accentDestructive,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -85,4 +96,42 @@ class _RecordsList extends ConsumerWidget {
           RecordItem(entryKey: entryKeysListReversed[index]),
     );
   }
+}
+
+Future<void> _showDeleteAllConfirmationDialog(
+  BuildContext context,
+  VoidCallback onConfirm,
+) {
+  return showDialog<void>(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text('Delete Records', style: context.tt.titleMedium),
+        content: Text(
+          'Are you sure you want to delete all records?',
+          style: context.tt.bodyLarge,
+        ),
+        actions: [
+          TextButton(
+            child: Text('Cancel', style: context.tt.labelLarge),
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+          ),
+          TextButton(
+            child: Text(
+              'Delete',
+              style: context.tt.labelLarge!.copyWith(
+                color: AppColors.accentDestructive,
+              ),
+            ),
+            onPressed: () {
+              onConfirm();
+              Navigator.of(context).pop();
+            },
+          ),
+        ],
+      );
+    },
+  );
 }
