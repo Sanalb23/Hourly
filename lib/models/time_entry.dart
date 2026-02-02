@@ -4,22 +4,14 @@ part 'time_entry.g.dart';
 
 @HiveType(typeId: 0)
 class TimeEntry {
-  @HiveField(0)
-  double time;
+ @HiveField(0)
+  DateTime dateTime;
 
-  @HiveField(1)
-  String? notes;
+  TimeEntry({required this.dateTime});
 
-  @HiveField(2)
-  DateTime date;
-
-  TimeEntry({required this.time, required this.date, this.notes});
-
-  TimeEntry copyWith({double? time, String? notes, DateTime? date}) {
+  TimeEntry copyWith({DateTime? dateTime}) {
     return TimeEntry(
-      time: time ?? this.time,
-      date: date ?? this.date,
-      notes: notes ?? this.notes,
+      dateTime: dateTime ?? this.dateTime,
     );
   }
 }

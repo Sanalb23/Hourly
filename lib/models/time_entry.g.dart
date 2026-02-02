@@ -17,22 +17,16 @@ class TimeEntryAdapter extends TypeAdapter<TimeEntry> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return TimeEntry(
-      time: fields[0] as double,
-      date: fields[2] as DateTime,
-      notes: fields[1] as String?,
+      dateTime: fields[0] as DateTime,
     );
   }
 
   @override
   void write(BinaryWriter writer, TimeEntry obj) {
     writer
-      ..writeByte(3)
-      ..writeByte(0)
-      ..write(obj.time)
       ..writeByte(1)
-      ..write(obj.notes)
-      ..writeByte(2)
-      ..write(obj.date);
+      ..writeByte(0)
+      ..write(obj.dateTime);
   }
 
   @override
