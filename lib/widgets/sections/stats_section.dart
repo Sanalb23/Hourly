@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hourly/common/app_colors.dart';
-import 'package:hourly/common/app_spacing.dart';
+import 'package:hourly/common/styles/app_colors.dart';
+import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/widgets/stats_container.dart';
 

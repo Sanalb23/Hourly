@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hourly/common/app_colors.dart';
+import 'package:hourly/common/styles/app_colors.dart';
 
 class SmallIcon extends StatelessWidget {
   final IconData icon;

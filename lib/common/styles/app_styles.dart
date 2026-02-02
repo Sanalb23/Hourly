@@ -1,9 +1,9 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:hourly/common/app_border_radius.dart';
-import 'package:hourly/common/app_colors.dart';
-import 'package:hourly/common/app_spacing.dart';
+import 'package:hourly/common/styles/app_border_radius.dart';
+import 'package:hourly/common/styles/app_colors.dart';
+import 'package:hourly/common/styles/app_spacing.dart';
 
 class AppStyles {
   static const normalIconSize = 24;

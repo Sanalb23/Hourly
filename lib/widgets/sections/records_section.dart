@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:hourly/common/app_colors.dart';
+import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/app_icons/standard_icon.dart';
-import 'package:hourly/common/app_spacing.dart';
+import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/common/functions/show_hours_worked_dialog.dart';
 import 'package:hourly/widgets/record_item.dart';

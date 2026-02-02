@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:hourly/common/app_colors.dart';
+import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/app_icons/standard_icon.dart';
-import 'package:hourly/common/app_spacing.dart';
-import 'package:hourly/common/app_styles.dart';
+import 'package:hourly/common/styles/app_spacing.dart';
+import 'package:hourly/common/styles/app_styles.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 
 class HourlyRateSection extends StatelessWidget {

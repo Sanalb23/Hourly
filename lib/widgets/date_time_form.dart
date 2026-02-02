@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_time_picker_spinner/flutter_time_picker_spinner.dart';
-import 'package:hourly/common/app_border_radius.dart';
-import 'package:hourly/common/app_colors.dart';
+import 'package:hourly/common/extensions/date_time_extensions.dart';
+import 'package:hourly/common/styles/app_border_radius.dart';
+import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/app_icons/standard_icon.dart';
-import 'package:hourly/common/app_spacing.dart';
+import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 
-class DateTimeForm extends StatefulWidget {
+class DateTimeForm extends StatelessWidget {
   final ValueChanged<DateTime> onDateTimeChanged;
   final DateTime initDateTime;
   const DateTimeForm({
@@ -16,52 +17,19 @@ class DateTimeForm extends StatefulWidget {
   });
 
   @override
-  State<DateTimeForm> createState() => _DateTimeFormState();
-}
-
-class _DateTimeFormState extends State<DateTimeForm> {
-  @override
   Widget build(BuildContext context) {
-    final dateTime = widget.initDateTime;
-    final now = DateTime.now();
-    final isToday =
-        dateTime.year == now.year &&
-        dateTime.month == now.month &&
-        dateTime.day == now.day;
-
     return Column(
       spacing: AppSpacing.mSpacing,
       mainAxisSize: MainAxisSize.min,
       children: [
-        _TimePicker(
-          initTime: dateTime,
-          onChanged: (value) => widget.onDateTimeChanged.call(value),
-        ),
+        _TimePicker(widget: this, initTime: initDateTime),
 
         Stack(
           children: [
             SizedBox(
               width: double.infinity,
               height: 45,
-              child: ElevatedButton(
-                onPressed: () => _selectDate(
-                  context,
-                  selectedDate: dateTime,
-                  onChanged: (value) => widget.onDateTimeChanged.call(value),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.surface2,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: AppBorderRadius.buttonRadius,
-                  ),
-                ),
-                child: Text(
-                  isToday
-                      ? "Today"
-                      : "${dateTime.year}/${dateTime.month}/${dateTime.day}",
-                  style: context.tt.bodyLarge,
-                ),
-              ),
+              child: _DateButton(dateTime: initDateTime, widget: this),
             ),
             Positioned.fill(
               left: AppSpacing.lSpacing,
@@ -77,10 +45,60 @@ class _DateTimeFormState extends State<DateTimeForm> {
   }
 }
 
+class _DateButton extends StatefulWidget {
+  const _DateButton({required this.dateTime, required this.widget});
+
+  final DateTime dateTime;
+  final DateTimeForm widget;
+
+  @override
+  State<_DateButton> createState() => _DateButtonState();
+}
+
+class _DateButtonState extends State<_DateButton> {
+  late DateTime date;
+
+  @override
+  void initState() {
+    super.initState();
+
+    date = widget.dateTime;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final isToday =
+        date.year == now.year && date.month == now.month && date.day == now.day;
+
+    return ElevatedButton(
+      onPressed: () => _selectDate(
+        context,
+        selectedDate: widget.dateTime,
+        onDateChanged: (value) => setState(() {
+          date = value;
+
+          widget.widget.onDateTimeChanged(value);
+        }),
+      ),
+      style: ElevatedButton.styleFrom(
+        backgroundColor: AppColors.surface2,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppBorderRadius.buttonRadius,
+        ),
+      ),
+      child: Text(
+        isToday ? "Today" : date.toShortDateString(),
+        style: context.tt.bodyLarge,
+      ),
+    );
+  }
+}
+
 Future<void> _selectDate(
   BuildContext context, {
   DateTime? selectedDate,
-  required ValueChanged<DateTime> onChanged,
+  ValueChanged<DateTime>? onDateChanged,
 }) async {
   final DateTime? initDate = selectedDate;
 
@@ -110,14 +128,14 @@ Future<void> _selectDate(
   );
 
   if (pickedDate != null && pickedDate != selectedDate) {
-    onChanged.call(pickedDate);
+    onDateChanged?.call(pickedDate);
   }
 }
 
 class _TimePicker extends StatelessWidget {
-  final ValueChanged<DateTime> onChanged;
+  final DateTimeForm widget;
   final DateTime? initTime;
-  const _TimePicker({required this.onChanged, this.initTime});
+  const _TimePicker({this.initTime, required this.widget});
 
   @override
   Widget build(BuildContext context) {
@@ -142,7 +160,7 @@ class _TimePicker extends StatelessWidget {
           spacing: AppSpacing.sSpacing,
           alignment: Alignment.center,
           isForce2Digits: true,
-          onTimeChange: (value) => onChanged.call(value),
+          onTimeChange: (value) => widget.onDateTimeChanged.call(value),
         ),
         Text(":", style: context.tt.titleLarge),
       ],
