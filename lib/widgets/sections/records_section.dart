@@ -6,7 +6,7 @@ import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/common/functions/show_hours_worked_dialog.dart';
 import 'package:hourly/providers/entry_notifier.dart';
-import 'package:hourly/widgets/record_item.dart';
+import 'package:hourly/widgets/time_entry_item.dart';
 
 class RecordsSection extends StatelessWidget {
   const RecordsSection({super.key});
@@ -92,8 +92,10 @@ class _RecordsList extends ConsumerWidget {
       itemCount: entryKeysListReversed.length,
       separatorBuilder: (context, index) =>
           SizedBox(height: AppSpacing.sSpacing),
-      itemBuilder: (context, index) =>
-          RecordItem(entryKey: entryKeysListReversed[index]),
+      itemBuilder: (context, index) => TimeEntryItem(
+        entryKey: entryKeysListReversed[index],
+        key: ValueKey(entryKeysListReversed[index]),
+      ),
     );
   }
 }

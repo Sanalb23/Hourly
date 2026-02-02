@@ -6,14 +6,15 @@ import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/app_icons/standard_icon.dart';
 import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
+import 'package:hourly/models/time_entry.dart';
 
 class DateTimeForm extends StatelessWidget {
-  final ValueChanged<DateTime> onDateTimeChanged;
-  final DateTime initDateTime;
+  final ValueChanged<TimeEntry> onDateTimeChanged;
+  final TimeEntry entry;
   const DateTimeForm({
     super.key,
     required this.onDateTimeChanged,
-    required this.initDateTime,
+    required this.entry,
   });
 
   @override
@@ -22,14 +23,14 @@ class DateTimeForm extends StatelessWidget {
       spacing: AppSpacing.mSpacing,
       mainAxisSize: MainAxisSize.min,
       children: [
-        _TimePicker(widget: this, initTime: initDateTime),
+        _TimePicker(widget: this, initDuration: entry.duration),
 
         Stack(
           children: [
             SizedBox(
               width: double.infinity,
               height: 45,
-              child: _DateButton(dateTime: initDateTime, widget: this),
+              child: _DateButton(initDate: entry.date, form: this),
             ),
             Positioned.fill(
               left: AppSpacing.lSpacing,
@@ -45,41 +46,28 @@ class DateTimeForm extends StatelessWidget {
   }
 }
 
-class _DateButton extends StatefulWidget {
-  const _DateButton({required this.dateTime, required this.widget});
+class _DateButton extends StatelessWidget {
+  const _DateButton({required this.initDate, required this.form});
 
-  final DateTime dateTime;
-  final DateTimeForm widget;
-
-  @override
-  State<_DateButton> createState() => _DateButtonState();
-}
-
-class _DateButtonState extends State<_DateButton> {
-  late DateTime date;
-
-  @override
-  void initState() {
-    super.initState();
-
-    date = widget.dateTime;
-  }
+  final DateTime initDate;
+  final DateTimeForm form;
 
   @override
   Widget build(BuildContext context) {
+    final date = initDate;
     final now = DateTime.now();
+
     final isToday =
         date.year == now.year && date.month == now.month && date.day == now.day;
 
     return ElevatedButton(
       onPressed: () => _selectDate(
         context,
-        selectedDate: widget.dateTime,
-        onDateChanged: (value) => setState(() {
-          date = value;
-
-          widget.widget.onDateTimeChanged(value);
-        }),
+        selectedDate: date,
+        onDateChanged: (value) => {
+          form.onDateTimeChanged(form.entry.copyWith(date: value)),
+          print("copiando date a la entry"),
+        },
       ),
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.surface2,
@@ -129,13 +117,14 @@ Future<void> _selectDate(
 
   if (pickedDate != null && pickedDate != selectedDate) {
     onDateChanged?.call(pickedDate);
+    print("picked date: $pickedDate");
   }
 }
 
 class _TimePicker extends StatelessWidget {
   final DateTimeForm widget;
-  final DateTime? initTime;
-  const _TimePicker({this.initTime, required this.widget});
+  final Duration initDuration;
+  const _TimePicker({required this.initDuration, required this.widget});
 
   @override
   Widget build(BuildContext context) {
@@ -152,7 +141,7 @@ class _TimePicker extends StatelessWidget {
         ),
 
         TimePickerSpinner(
-          time: initTime,
+          time: DateTime(0, 0, 0).add(initDuration),
           is24HourMode: true,
           normalTextStyle: context.tt.labelLarge!,
           highlightedTextStyle: context.tt.titleLarge!,
@@ -160,7 +149,11 @@ class _TimePicker extends StatelessWidget {
           spacing: AppSpacing.sSpacing,
           alignment: Alignment.center,
           isForce2Digits: true,
-          onTimeChange: (value) => widget.onDateTimeChanged.call(value),
+          onTimeChange: (value) => widget.onDateTimeChanged.call(
+            widget.entry.copyWith(
+              duration: Duration(hours: value.hour, minutes: value.minute),
+            ),
+          ),
         ),
         Text(":", style: context.tt.titleLarge),
       ],

@@ -1,33 +1,42 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hourly/common/styles/app_colors.dart';
-import 'package:hourly/common/extensions/date_time_extensions.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/models/time_entry.dart';
 import 'package:hourly/providers/entry_notifier.dart';
 import 'package:hourly/widgets/date_time_form.dart';
 
-class HoursWorkedDialog extends ConsumerWidget {
+class HoursWorkedDialog extends ConsumerStatefulWidget {
   final int? entryKey;
   const HoursWorkedDialog({super.key, this.entryKey});
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _HoursWorkedDialogState();
+}
+
+class _HoursWorkedDialogState extends ConsumerState<HoursWorkedDialog> {
+  late TimeEntry entry;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void initState() {
+    super.initState();
+    entry = widget.entryKey == null
+        ? TimeEntry(date: DateTime.now(), hours: 0, minutes: 0)
+        : ref.read(entriesProvider.notifier).getTimeEntry(widget.entryKey!);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final provider = ref.read(entriesProvider.notifier);
-
-    final today = DateTime.now().date;
-
-    TimeEntry entry = entryKey == null
-        ? TimeEntry(dateTime: today)
-        : provider.getTimeEntry(entryKey!);
 
     return AlertDialog(
       title: Text("Hours worked", style: context.tt.titleMedium),
       content: DateTimeForm(
-        onDateTimeChanged: (newDateTime) {
-          entry = entry.copyWith(dateTime: newDateTime);
-        },
-        initDateTime: today,
+        onDateTimeChanged: (newEntry) => setState(() {
+          entry = newEntry;
+          print("entry modificada, redibujando");
+        }),
+        entry: entry,
       ),
       actions: [
         TextButton(
@@ -36,10 +45,10 @@ class HoursWorkedDialog extends ConsumerWidget {
         ),
         TextButton(
           onPressed: () {
-            if (entryKey == null) {
+            if (widget.entryKey == null) {
               provider.addTimeEntry(entry);
             } else {
-              provider.updateTimeEntry(entryKey!, entry);
+              provider.updateTimeEntry(widget.entryKey!, entry);
             }
 
             Navigator.pop(context);

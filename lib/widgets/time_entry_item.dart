@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hourly/common/extensions/date_time_extensions.dart';
+import 'package:hourly/common/extensions/durations_extensions.dart';
 import 'package:hourly/common/styles/app_border_radius.dart';
 import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/app_icons/standard_icon.dart';
@@ -10,9 +11,9 @@ import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/common/functions/show_hours_worked_dialog.dart';
 import 'package:hourly/providers/entry_notifier.dart';
 
-class RecordItem extends ConsumerWidget {
+class TimeEntryItem extends ConsumerWidget {
   final int entryKey;
-  const RecordItem({super.key, required this.entryKey});
+  const TimeEntryItem({super.key, required this.entryKey});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -34,11 +35,11 @@ class RecordItem extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                entry.dateTime.toShortDateString(),
+                entry.date.toShortDateString(),
                 style: context.tt.labelLarge,
               ),
               Text(
-                entry.dateTime.toShortTimeString(),
+                entry.duration.toHoursMinutesString(),
                 style: context.tt.displayMedium,
               ),
             ],
