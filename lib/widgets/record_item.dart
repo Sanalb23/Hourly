@@ -5,7 +5,7 @@ import 'package:hourly/common/app_icons/standard_icon.dart';
 import 'package:hourly/common/app_spacing.dart';
 import 'package:hourly/common/app_styles.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
-import 'package:hourly/widgets/date_time_form.dart';
+import 'package:hourly/common/functions/show_hours_worked_dialog.dart';
 
 class RecordItem extends StatelessWidget {
   const RecordItem({super.key});
@@ -35,7 +35,7 @@ class RecordItem extends StatelessWidget {
             spacing: AppSpacing.mSpacing,
             children: [
               IconButton(
-                onPressed: () => _showEditRecordPanel(context),
+                onPressed: () => showHoursWorkedDialog(context),
                 icon: StandardIcon(
                   icon: Icons.edit_outlined,
                   color: Colors.teal,
@@ -54,36 +54,4 @@ class RecordItem extends StatelessWidget {
       ),
     );
   }
-}
-
-Future<void> _showEditRecordPanel(BuildContext context) {
-  return showDialog(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text("Edit Record", style: context.tt.titleLarge),
-      content: DateTimeForm(
-        onDateTimeChanged: (_) {},
-        initDateTime: DateTime.now(),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-          child: Text("Cancel", style: context.tt.labelLarge),
-        ),
-        TextButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-          child: Text(
-            "Save",
-            style: context.tt.labelLarge!.copyWith(
-              color: AppColors.accentPrimary,
-            ),
-          ),
-        ),
-      ],
-    ),
-  );
 }

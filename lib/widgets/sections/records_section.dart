@@ -3,7 +3,7 @@ import 'package:hourly/common/app_colors.dart';
 import 'package:hourly/common/app_icons/standard_icon.dart';
 import 'package:hourly/common/app_spacing.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
-import 'package:hourly/widgets/date_time_form.dart';
+import 'package:hourly/common/functions/show_hours_worked_dialog.dart';
 import 'package:hourly/widgets/record_item.dart';
 
 class RecordsSection extends StatelessWidget {
@@ -23,7 +23,7 @@ class RecordsSection extends StatelessWidget {
               children: [
                 TextButton(
                   onPressed: () {
-                    _showNewShiftPanel(context);
+                    showHoursWorkedDialog(context);
                   },
                   child: Row(
                     children: [
@@ -79,35 +79,4 @@ class _RecordsList extends StatelessWidget {
       itemBuilder: (context, index) => RecordItem(),
     );
   }
-}
-
-Future<void> _showNewShiftPanel(BuildContext context) {
-  return showDialog(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text("New shift", style: context.tt.titleMedium),
-      content: Column(
-        spacing: AppSpacing.mSpacing,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          DateTimeForm(onDateTimeChanged: (_) {}, initDateTime: DateTime.now()),
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text("Cancel", style: context.tt.labelLarge),
-        ),
-        TextButton(
-          onPressed: () {},
-          child: Text(
-            "Confirm",
-            style: context.tt.labelLarge!.copyWith(
-              color: AppColors.accentPrimary,
-            ),
-          ),
-        ),
-      ],
-    ),
-  );
 }

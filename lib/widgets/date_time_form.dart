@@ -33,16 +33,9 @@ class _DateTimeFormState extends State<DateTimeForm> {
       spacing: AppSpacing.mSpacing,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text("Time worked:", style: context.tt.bodyLarge),
-
-            _TimePicker(
-              initTime: dateTime,
-              onChanged: (value) => widget.onDateTimeChanged.call(value),
-            ),
-          ],
+        _TimePicker(
+          initTime: dateTime,
+          onChanged: (value) => widget.onDateTimeChanged.call(value),
         ),
 
         Stack(
@@ -129,7 +122,17 @@ class _TimePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack(
+      alignment: Alignment(0, 0),
       children: [
+        Container(
+          height: 40,
+          width: 120,
+          decoration: BoxDecoration(
+            borderRadius: AppBorderRadius.buttonRadius,
+            color: AppColors.surface2,
+          ),
+        ),
+
         TimePickerSpinner(
           time: initTime,
           is24HourMode: true,
@@ -141,12 +144,7 @@ class _TimePicker extends StatelessWidget {
           isForce2Digits: true,
           onTimeChange: (value) => onChanged.call(value),
         ),
-        Positioned.fill(
-          child: Align(
-            alignment: Alignment.center,
-            child: Text(":", style: context.tt.titleLarge),
-          ),
-        ),
+        Text(":", style: context.tt.titleLarge),
       ],
     );
   }
