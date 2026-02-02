@@ -34,7 +34,6 @@ class _HoursWorkedDialogState extends ConsumerState<HoursWorkedDialog> {
       content: DateTimeForm(
         onDateTimeChanged: (newEntry) => setState(() {
           entry = newEntry;
-          print("entry modificada, redibujando");
         }),
         entry: entry,
       ),

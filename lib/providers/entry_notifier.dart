@@ -32,6 +32,10 @@ class TimeEntriesNotifier extends Notifier<Set<int>> {
   }
 
   TimeEntry getTimeEntry(int key) => entriesBox.get(key)!;
+
+  List<TimeEntry> getAllEntries() {
+    return entriesBox.values.toList();
+  }
 }
 
 final entriesProvider = NotifierProvider<TimeEntriesNotifier, Set<int>>(() {

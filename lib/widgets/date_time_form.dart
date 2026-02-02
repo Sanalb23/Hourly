@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_time_picker_spinner/flutter_time_picker_spinner.dart';
-import 'package:hourly/common/extensions/date_time_extensions.dart';
+import 'package:hourly/common/extensions/date_extensions.dart';
 import 'package:hourly/common/styles/app_border_radius.dart';
 import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/app_icons/standard_icon.dart';
@@ -66,7 +66,6 @@ class _DateButton extends StatelessWidget {
         selectedDate: date,
         onDateChanged: (value) => {
           form.onDateTimeChanged(form.entry.copyWith(date: value)),
-          print("copiando date a la entry"),
         },
       ),
       style: ElevatedButton.styleFrom(
@@ -117,7 +116,6 @@ Future<void> _selectDate(
 
   if (pickedDate != null && pickedDate != selectedDate) {
     onDateChanged?.call(pickedDate);
-    print("picked date: $pickedDate");
   }
 }
 

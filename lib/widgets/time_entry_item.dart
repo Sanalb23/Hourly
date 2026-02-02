@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hourly/common/extensions/date_time_extensions.dart';
+import 'package:hourly/common/extensions/date_extensions.dart';
 import 'package:hourly/common/extensions/durations_extensions.dart';
 import 'package:hourly/common/styles/app_border_radius.dart';
 import 'package:hourly/common/styles/app_colors.dart';
