@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hourly/common/extensions/date_time_extensions.dart';
 import 'package:hourly/common/styles/app_border_radius.dart';
 import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/app_icons/standard_icon.dart';
@@ -6,12 +8,16 @@ import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/styles/app_styles.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/common/functions/show_hours_worked_dialog.dart';
+import 'package:hourly/providers/entry_notifier.dart';
 
-class RecordItem extends StatelessWidget {
-  const RecordItem({super.key});
+class RecordItem extends ConsumerWidget {
+  final int entryKey;
+  const RecordItem({super.key, required this.entryKey});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final entry = ref.read(entriesProvider.notifier).getTimeEntry(entryKey);
+
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -25,9 +31,16 @@ class RecordItem extends StatelessWidget {
           Column(
             spacing: AppSpacing.sSpacing,
             mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text("SAT, February 1", style: context.tt.labelLarge),
-              Text("2 h", style: context.tt.displayMedium),
+              Text(
+                entry.dateTime.toShortDateString(),
+                style: context.tt.labelLarge,
+              ),
+              Text(
+                entry.dateTime.toShortTimeString(),
+                style: context.tt.displayMedium,
+              ),
             ],
           ),
           Spacer(),
@@ -35,7 +48,8 @@ class RecordItem extends StatelessWidget {
             spacing: AppSpacing.mSpacing,
             children: [
               IconButton(
-                onPressed: () => showHoursWorkedDialog(context),
+                onPressed: () =>
+                    showHoursWorkedDialog(context, entryKey: entryKey),
                 icon: StandardIcon(
                   icon: Icons.edit_outlined,
                   color: Colors.teal,

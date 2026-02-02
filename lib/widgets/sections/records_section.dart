@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/app_icons/standard_icon.dart';
 import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/common/functions/show_hours_worked_dialog.dart';
+import 'package:hourly/providers/entry_notifier.dart';
 import 'package:hourly/widgets/record_item.dart';
 
 class RecordsSection extends StatelessWidget {
@@ -67,16 +69,20 @@ class RecordsSection extends StatelessWidget {
   }
 }
 
-class _RecordsList extends StatelessWidget {
+class _RecordsList extends ConsumerWidget {
   const _RecordsList();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final entryKeysSet = ref.watch(entriesProvider);
+    final entryKeysListReversed = entryKeysSet.toList().reversed.toList();
+
     return ListView.separated(
-      itemCount: 10,
+      itemCount: entryKeysListReversed.length,
       separatorBuilder: (context, index) =>
           SizedBox(height: AppSpacing.sSpacing),
-      itemBuilder: (context, index) => RecordItem(),
+      itemBuilder: (context, index) =>
+          RecordItem(entryKey: entryKeysListReversed[index]),
     );
   }
 }
