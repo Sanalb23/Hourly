@@ -12,6 +12,7 @@ import 'package:hourly/common/styles/app_styles.dart';
 import 'package:hourly/providers/entry_notifier.dart';
 import 'package:hourly/providers/hourly_rate_notifier.dart';
 import 'package:hourly/widgets/stats_container.dart';
+import 'package:hourly/widgets/time_text.dart';
 
 class StatsSection extends ConsumerWidget {
   const StatsSection({super.key});
@@ -129,7 +130,7 @@ class _EarningsTextState extends State<_EarningsText>
       children: [
         AnimatedNumberText(
           widget.value,
-          duration: AppStyles.animationsDuration * 2,
+          duration: AppStyles.numbersAnimationsDuration,
           style: context.tt.displayMedium!.copyWith(color: AppColors.surface2),
           formatter: (value) => "\$$value",
         ),
@@ -173,17 +174,8 @@ class TotalTimePanel extends ConsumerWidget {
     );
 
     return StatsContainer(
-      content: Row(
-        spacing: AppSpacing.sSpacing,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Text(
-            totalTime.toHoursMinutesString(),
-            style: context.tt.displayMedium,
-          ),
-          Text("h", style: context.tt.labelLarge),
-        ],
-      ),
+      content: TimeText(totalTime: totalTime),
+
       title: "TIME",
       icon: Icons.access_time_rounded,
     );

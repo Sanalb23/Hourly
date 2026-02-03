@@ -17,10 +17,17 @@ class AppStyles {
   static const EdgeInsets xxlPadding = EdgeInsets.all(AppSpacing.xxlSpacing);
 
   static const Duration animationsDuration = Duration(milliseconds: 200);
+  static const Duration numbersAnimationsDuration = Duration(milliseconds: 400);
 
   static final textTheme = TextTheme(
     displayMedium: GoogleFonts.roboto(
       fontSize: 30,
+      fontWeight: FontWeight.w700,
+      color: AppColors.titleText,
+    ),
+
+    displaySmall: GoogleFonts.roboto(
+      fontSize: 26,
       fontWeight: FontWeight.w700,
       color: AppColors.titleText,
     ),
