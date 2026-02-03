@@ -56,6 +56,13 @@ class StatsContainer extends StatelessWidget {
           Padding(
             padding: AppStyles.xxlPadding / 2,
             child: Column(children: actions!),
+
+            /*
+            if need 3+ actions
+
+            actions!.length < 3 ?
+            Column(children: actions!): dropdownButton 
+            */
           ),
         },
       ],
