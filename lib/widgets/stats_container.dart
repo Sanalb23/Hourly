@@ -12,6 +12,7 @@ class StatsContainer extends StatelessWidget {
   final IconData icon;
   final Color? color;
   final CrossAxisAlignment? alignment;
+  final List<Widget>? actions;
 
   const StatsContainer({
     super.key,
@@ -20,31 +21,44 @@ class StatsContainer extends StatelessWidget {
     required this.icon,
     this.color,
     this.alignment,
+    this.actions,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: AppStyles.xxlPadding,
-      height: 150,
-      decoration: BoxDecoration(
-        borderRadius: AppBorderRadius.cardRadius,
-        color: color ?? AppColors.surface2,
-      ),
-      child: Column(
-        crossAxisAlignment: alignment ?? CrossAxisAlignment.start,
-        children: [
-          Row(
-            spacing: AppSpacing.sSpacing,
+    return Stack(
+      alignment: Alignment.topRight,
+      children: [
+        Container(
+          padding: AppStyles.xxlPadding,
+          height: 150,
+          decoration: BoxDecoration(
+            borderRadius: AppBorderRadius.cardRadius,
+            color: color ?? AppColors.surface2,
+          ),
+          child: Column(
+            crossAxisAlignment: alignment ?? CrossAxisAlignment.start,
             children: [
-              SmallIcon(icon: icon),
-              Text(title, style: context.tt.labelLarge),
+              Row(
+                spacing: AppSpacing.sSpacing,
+                children: [
+                  SmallIcon(icon: icon),
+                  Text(title, style: context.tt.labelLarge),
+                ],
+              ),
+              Spacer(),
+              Expanded(child: content),
             ],
           ),
-          Spacer(),
-          Expanded(child: content),
-        ],
-      ),
+        ),
+
+        if (actions != null) ...{
+          Padding(
+            padding: AppStyles.xxlPadding / 2,
+            child: Column(children: actions!),
+          ),
+        },
+      ],
     );
   }
 }

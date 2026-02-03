@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hourly/common/app_icons/small_icon.dart';
 import 'package:hourly/common/extensions/durations_extensions.dart';
+import 'package:hourly/common/functions/copy_to_clipboard.dart';
 import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
@@ -43,14 +45,24 @@ class TotalEarningsPanel extends ConsumerWidget {
               element.duration.toHoursDecimal() * hourlyRate.getHourlyRate(),
         );
 
+    final totalEarningsString = totalEarnings.toStringAsFixed(0);
+
     return StatsContainer(
       content: Text(
-        "\$${totalEarnings.toStringAsFixed(0)}",
+        "\$$totalEarningsString",
         style: context.tt.displayMedium!.copyWith(color: AppColors.surface2),
       ),
       title: "EARNINGS",
       icon: Icons.wallet_rounded,
       color: AppColors.accentPrimary,
+      actions: [
+        IconButton(
+          onPressed: () {
+            copyToClipboard(totalEarningsString);
+          },
+          icon: const SmallIcon(icon: Icons.copy),
+        ),
+      ],
     );
   }
 }
