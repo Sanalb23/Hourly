@@ -16,13 +16,12 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: AppColors.surface2,
         title: Row(
-          spacing: AppSpacing.sSpacing,
           children: [
-            const Icon(
-              Icons.access_time_rounded,
-              color: AppColors.accentPrimary,
-              size: 40,
+            const Image(
+              image: AssetImage("lib/assets/icon/icon_foreground.png"),
+              height: 58,
             ),
+
             Text("Hourly", style: context.tt.displayMedium),
           ],
         ),

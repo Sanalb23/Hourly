@@ -1,4 +1,4 @@
-# flutter pub run flutter_launcher_icons
+
 flutter_launcher_icons:
   image_path: "lib/assets/icon/icon_legacy.png"
   android: "launcher_icon"
