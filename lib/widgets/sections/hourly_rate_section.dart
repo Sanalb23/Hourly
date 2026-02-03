@@ -57,50 +57,49 @@ class _HourlyRateInputFieldState extends ConsumerState<_HourlyRateInputField> {
       }
     }
 
-    return Stack(
-      alignment: Alignment.centerLeft,
-      children: [
-        Form(
-          key: _formKey,
-          child: TextFormField(
-            style: context.tt.bodyLarge,
-            controller: _controller,
-            keyboardType: TextInputType.numberWithOptions(),
-            decoration: InputDecoration(
-              contentPadding: EdgeInsets.symmetric(
-                horizontal: AppSpacing.xxlSpacing,
+    return Form(
+      key: _formKey,
+      child: TextFormField(
+        style: context.tt.bodyLarge,
+        controller: _controller,
+        keyboardType: TextInputType.numberWithOptions(),
+        decoration: InputDecoration(
+          prefixIconConstraints: BoxConstraints(
+            minWidth: 0,
+            maxWidth: AppSpacing.lSpacing * 1.8,
+          ),
+          prefixIcon: Padding(
+            padding: const EdgeInsets.only(left: AppSpacing.mSpacing),
+            child: AnimatedContainer(
+              duration: AppStyles.animationsDuration,
+              child: StandardIcon(
+                icon: Icons.attach_money_rounded,
+                color: _controller.text.isNotEmpty ? Colors.white : null,
               ),
-              fillColor: AppColors.surface1,
-              hint: Text("0.00", style: context.tt.labelLarge),
             ),
-            onChanged: (value) => setState(() {}),
-            onFieldSubmitted: (value) => updateHourlyRate(value),
-            onTapOutside: (_) => updateHourlyRate(_controller.text),
-            validator: (value) {
-              if (value != null && value.isNotEmpty) {
-                try {
-                  final int rate = int.parse(value);
-                  if (rate > 0) {
-                    return null;
-                  } else {
-                    return "Please enter a valid number";
-                  }
-                } catch (e) {
-                  return "Please enter a valid number";
-                }
+          ),
+          fillColor: AppColors.surface1,
+          hint: Text("0.00", style: context.tt.labelLarge),
+        ),
+        onChanged: (value) => setState(() {}),
+        onFieldSubmitted: (value) => updateHourlyRate(value),
+        onTapOutside: (_) => updateHourlyRate(_controller.text),
+        validator: (value) {
+          if (value != null && value.isNotEmpty) {
+            try {
+              final int rate = int.parse(value);
+              if (rate > 0) {
+                return null;
+              } else {
+                return "Please enter a valid number";
               }
-              return "You must enter a number";
-            },
-          ),
-        ),
-        AnimatedContainer(
-          duration: AppStyles.animationsDuration,
-          child: StandardIcon(
-            icon: Icons.attach_money_rounded,
-            color: _controller.text.isNotEmpty ? Colors.white : null,
-          ),
-        ),
-      ],
+            } catch (e) {
+              return "Please enter a valid number";
+            }
+          }
+          return "You must enter a number";
+        },
+      ),
     );
   }
 }
