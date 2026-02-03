@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hourly/common/extensions/date_extensions.dart';
@@ -10,6 +12,7 @@ import 'package:hourly/common/styles/app_styles.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/common/functions/show_hours_worked_dialog.dart';
 import 'package:hourly/providers/entry_notifier.dart';
+import 'package:hourly/widgets/time_text.dart';
 
 class TimeEntryItem extends ConsumerWidget {
   final int entryKey;
@@ -38,9 +41,9 @@ class TimeEntryItem extends ConsumerWidget {
                 entry.date.toShortDateString(),
                 style: context.tt.labelLarge,
               ),
-              Text(
-                entry.duration.toHoursMinutesString(),
-                style: context.tt.displayMedium,
+              TimeText(
+                totalTime: entry.duration,
+                textStyle: context.tt.displaySmall,
               ),
             ],
           ),
