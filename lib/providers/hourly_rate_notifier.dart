@@ -16,6 +16,10 @@ class HourlyRateNotifier extends Notifier<int> {
     await userData.put("hourlyRate", value);
     state = value;
   }
+
+  int getHourlyRate() {
+    return userData.get("hourlyRate", defaultValue: 0);
+  }
 }
 
 final hourlyRateProvider = NotifierProvider<HourlyRateNotifier, int>(() {

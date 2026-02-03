@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/app_icons/standard_icon.dart';
 import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/styles/app_styles.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
+import 'package:hourly/providers/hourly_rate_notifier.dart';
 
 class HourlyRateSection extends StatelessWidget {
   const HourlyRateSection({super.key});
@@ -21,50 +23,81 @@ class HourlyRateSection extends StatelessWidget {
   }
 }
 
-class _HourlyRateInputField extends StatefulWidget {
+class _HourlyRateInputField extends ConsumerStatefulWidget {
   const _HourlyRateInputField();
-
   @override
-  State<_HourlyRateInputField> createState() => _HourlyRateInputFieldState();
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _HourlyRateInputFieldState();
 }
 
-class _HourlyRateInputFieldState extends State<_HourlyRateInputField> {
+class _HourlyRateInputFieldState extends ConsumerState<_HourlyRateInputField> {
   final TextEditingController _controller = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
+
+    _controller.text = ref
+        .read(hourlyRateProvider.notifier)
+        .getHourlyRate()
+        .toString();
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(hourlyRateProvider);
+
+    void updateHourlyRate(String hourlyRate) {
+      if (_formKey.currentState != null && _formKey.currentState!.validate()) {
+        ref
+            .read(hourlyRateProvider.notifier)
+            .updateHourlyRate(int.parse(hourlyRate));
+      }
+    }
+
     return Stack(
+      alignment: Alignment.centerLeft,
       children: [
-        TextFormField(
-          style: context.tt.bodyLarge,
-          controller: _controller,
-          keyboardType: TextInputType.numberWithOptions(),
-          decoration: InputDecoration(
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: AppSpacing.xxlSpacing,
-            ),
-            fillColor: AppColors.surface1,
-            hint: Text("0.00", style: context.tt.labelLarge),
-          ),
-          onChanged: (value) => setState(() {}),
-        ),
-        Positioned.fill(
-          left: AppSpacing.sSpacing,
-          child: Align(
-            alignment: AlignmentGeometry.centerLeft,
-            child: AnimatedContainer(
-              duration: AppStyles.animationsDuration,
-              child: StandardIcon(
-                icon: Icons.attach_money_rounded,
-                color: _controller.text.isNotEmpty ? Colors.white : null,
+        Form(
+          key: _formKey,
+          child: TextFormField(
+            style: context.tt.bodyLarge,
+            controller: _controller,
+            keyboardType: TextInputType.numberWithOptions(),
+            decoration: InputDecoration(
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.xxlSpacing,
               ),
+              fillColor: AppColors.surface1,
+              hint: Text("0.00", style: context.tt.labelLarge),
             ),
+            onChanged: (value) => setState(() {}),
+            onFieldSubmitted: (value) => updateHourlyRate(value),
+            onTapOutside: (_) => updateHourlyRate(_controller.text),
+            validator: (value) {
+              if (value != null && value.isNotEmpty) {
+                try {
+                  final int rate = int.parse(value);
+                  if (rate > 0) {
+                    return null;
+                  } else {
+                    return "Please enter a valid number";
+                  }
+                } catch (e) {
+                  return "Please enter a valid number";
+                }
+              }
+              return "You must enter a number";
+            },
+          ),
+        ),
+        AnimatedContainer(
+          duration: AppStyles.animationsDuration,
+          child: StandardIcon(
+            icon: Icons.attach_money_rounded,
+            color: _controller.text.isNotEmpty ? Colors.white : null,
           ),
         ),
       ],
