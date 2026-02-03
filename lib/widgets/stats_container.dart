@@ -42,7 +42,7 @@ class StatsContainer extends StatelessWidget {
             ],
           ),
           Spacer(),
-          content,
+          Expanded(child: content),
         ],
       ),
     );

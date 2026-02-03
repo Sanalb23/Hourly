@@ -45,8 +45,8 @@ class TotalEarningsPanel extends ConsumerWidget {
 
     return StatsContainer(
       content: Text(
-        "\$${totalEarnings.toStringAsFixed(2)}",
-        style: context.tt.displayMedium!.copyWith(color: AppColors.background),
+        "\$${totalEarnings.toStringAsFixed(0)}",
+        style: context.tt.displayMedium!.copyWith(color: AppColors.surface2),
       ),
       title: "EARNINGS",
       icon: Icons.wallet_rounded,
