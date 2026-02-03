@@ -80,23 +80,35 @@ class _HourlyRateInputFieldState extends ConsumerState<_HourlyRateInputField> {
           ),
           fillColor: AppColors.surface1,
           hint: Text("0.00", style: context.tt.labelLarge),
+          errorStyle: context.tt.labelLarge!.copyWith(
+            color: AppColors.accentDestructive,
+          ),
         ),
         onChanged: (value) => setState(() {}),
         onFieldSubmitted: (value) => updateHourlyRate(value),
         onTapOutside: (_) => updateHourlyRate(_controller.text),
         validator: (value) {
+          void resetField() {
+            setState(() {
+              _controller.text = "";
+            });
+          }
+
           if (value != null && value.isNotEmpty) {
             try {
               final int rate = int.parse(value);
               if (rate > 0) {
                 return null;
               } else {
+                resetField();
                 return "Please enter a valid number";
               }
             } catch (e) {
+              resetField();
               return "Please enter a valid number";
             }
           }
+          resetField();
           return "You must enter a number";
         },
       ),
