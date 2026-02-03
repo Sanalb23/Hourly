@@ -35,14 +35,19 @@ class _HourlyRateInputFieldState extends ConsumerState<_HourlyRateInputField> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
+  void initState() {
+    super.initState();
 
     _controller.text = ref
         .read(hourlyRateProvider.notifier)
         .getHourlyRate()
         .toString();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
