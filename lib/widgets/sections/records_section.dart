@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:hourly/common/app_colors.dart';
-import 'package:hourly/common/app_icons/small_icon.dart';
 import 'package:hourly/common/app_icons/standard_icon.dart';
 import 'package:hourly/common/app_spacing.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
+import 'package:hourly/widgets/date_time_form.dart';
 import 'package:hourly/widgets/record_item.dart';
 
 class RecordsSection extends StatelessWidget {
@@ -90,29 +90,12 @@ Future<void> _showNewShiftPanel(BuildContext context) {
         spacing: AppSpacing.mSpacing,
         mainAxisSize: MainAxisSize.min,
         children: [
-          TextFormField(
-            autofocus: true,
-            style: context.tt.bodyLarge,
-            decoration: InputDecoration(
-              fillColor: AppColors.background,
-              hint: Text("Hours worked today...", style: context.tt.labelLarge),
-            ),
-          ),
-          Row(
-            spacing: AppSpacing.sSpacing,
-            children: [
-              SmallIcon(icon: Icons.date_range_rounded),
-              Text(
-                "Will be registered with today´s date automatically.",
-                style: context.tt.labelLarge,
-              ),
-            ],
-          ),
+          DateTimeForm(onDateTimeChanged: (_) {}, initDateTime: DateTime.now()),
         ],
       ),
       actions: [
         TextButton(
-          onPressed: () {},
+          onPressed: () => Navigator.of(context).pop(),
           child: Text("Cancel", style: context.tt.labelLarge),
         ),
         TextButton(
