@@ -1,3 +1,4 @@
+import 'package:automatic_animated_list/automatic_animated_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hourly/common/styles/app_colors.dart';
@@ -80,26 +81,6 @@ class _ClearAllButton extends ConsumerWidget {
   }
 }
 
-class _RecordsList extends ConsumerWidget {
-  const _RecordsList();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final entryKeysSet = ref.watch(entriesProvider);
-    final entryKeysListReversed = entryKeysSet.toList().reversed.toList();
-
-    return ListView.separated(
-      itemCount: entryKeysListReversed.length,
-      separatorBuilder: (context, index) =>
-          SizedBox(height: AppSpacing.sSpacing),
-      itemBuilder: (context, index) => TimeEntryItem(
-        entryKey: entryKeysListReversed[index],
-        key: ValueKey(entryKeysListReversed[index]),
-      ),
-    );
-  }
-}
-
 Future<void> _showDeleteAllConfirmationDialog(
   BuildContext context,
   VoidCallback onConfirm,
@@ -136,4 +117,39 @@ Future<void> _showDeleteAllConfirmationDialog(
       );
     },
   );
+}
+
+class _RecordsList extends ConsumerWidget {
+  const _RecordsList();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final entryKeysSet = ref.watch(entriesProvider);
+    final entryKeysListReversed = entryKeysSet.toList().reversed.toList();
+
+    final entries = entryKeysListReversed
+        .map((key) => TimeEntryItem(entryKey: key, key: Key(key.toString())))
+        .toList();
+
+    return AutomaticAnimatedList<TimeEntryItem>(
+      items: entries,
+      itemBuilder: (BuildContext context, item, Animation<double> animation) =>
+          FadeTransition(
+            key: Key(key.toString()),
+            opacity: animation,
+            child: SizeTransition(
+              sizeFactor: CurvedAnimation(
+                parent: animation,
+                curve: Curves.easeOut,
+                reverseCurve: Curves.easeIn,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.mSpacing),
+                child: item,
+              ),
+            ),
+          ),
+      keyingFunction: (key) => Key(key.toString()),
+    );
+  }
 }
