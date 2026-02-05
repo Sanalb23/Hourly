@@ -8,17 +8,17 @@ import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/styles/app_styles.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/common/functions/show_hours_worked_dialog.dart';
+import 'package:hourly/models/time_entry.dart';
 import 'package:hourly/providers/entry_notifier.dart';
 import 'package:hourly/widgets/time_text.dart';
 
 class TimeEntryItem extends ConsumerWidget {
+  final TimeEntry entry;
   final int entryKey;
-  const TimeEntryItem({super.key, required this.entryKey});
+  const TimeEntryItem({super.key, required this.entry, required this.entryKey});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final entry = ref.read(entriesProvider.notifier).getTimeEntry(entryKey);
-
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(

@@ -6,6 +6,7 @@ import 'package:hourly/common/app_icons/standard_icon.dart';
 import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/common/functions/show_hours_worked_dialog.dart';
+import 'package:hourly/models/time_entry.dart';
 import 'package:hourly/providers/entry_notifier.dart';
 import 'package:hourly/widgets/time_entry_item.dart';
 
@@ -124,12 +125,21 @@ class _RecordsList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final entryKeysSet = ref.watch(entriesProvider);
-    final entryKeysListReversed = entryKeysSet.toList().reversed.toList();
+    final entryKeys = ref.watch(entriesProvider).toList();
+    final List<TimeEntry> entryObjects = ref
+        .read(entriesProvider.notifier)
+        .getAllEntries();
 
-    final entries = entryKeysListReversed
-        .map((key) => TimeEntryItem(entryKey: key, key: Key(key.toString())))
-        .toList();
+    final List<TimeEntryItem> entries = [];
+    for (var i = entryKeys.length - 1; i >= 0; i--) {
+      entries.add(
+        TimeEntryItem(
+          entry: entryObjects[i],
+          entryKey: entryKeys[i],
+          key: Key(entryKeys[i].toString()),
+        ),
+      );
+    }
 
     return AutomaticAnimatedList<TimeEntryItem>(
       items: entries,
