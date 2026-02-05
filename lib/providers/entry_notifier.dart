@@ -79,6 +79,8 @@ class TimeEntriesNotifier extends Notifier<Set<int>> {
       filterType,
     ).map((x) => entriesBox.get(x)!).toList();
 
+    entries.sort((a, b) => a.date.compareTo(b.date));
+
     return entries;
   }
 
