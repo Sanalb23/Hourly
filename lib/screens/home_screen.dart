@@ -4,8 +4,8 @@ import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/styles/app_styles.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/widgets/sections/hourly_rate_section.dart';
-import 'package:hourly/widgets/sections/records_section.dart';
-import 'package:hourly/widgets/sections/stats_section.dart';
+import 'package:hourly/widgets/sections/records_section/records_section.dart';
+import 'package:hourly/widgets/sections/stats_section/stats_section.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

@@ -40,7 +40,7 @@ class _HourlyRateInputFieldState extends ConsumerState<_HourlyRateInputField> {
 
     _controller.text = ref
         .read(hourlyRateProvider.notifier)
-        .getHourlyRate()
+        .hourlyRate
         .toString();
   }
 

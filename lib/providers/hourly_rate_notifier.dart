@@ -1,27 +1,25 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_flutter/adapters.dart';
+import 'package:hourly/providers/user_data_provider.dart';
 
 class HourlyRateNotifier extends Notifier<int> {
-  final Box userData;
-  HourlyRateNotifier(this.userData);
+  HourlyRateNotifier();
 
   @override
   int build() {
-    return userData.get("hourlyRate", defaultValue: 0);
+    final value = ref.watch(userDataProvider).hourlyRate;
+    return value;
   }
 
-  Future<void> updateHourlyRate(int value) async {
+  int get hourlyRate => ref.read(userDataProvider).hourlyRate;
+
+  void updateHourlyRate(int value) {
     if (value < 0) return;
 
-    await userData.put("hourlyRate", value);
+    ref.read(userDataProvider).setHourlyRate(value);
     state = value;
-  }
-
-  int getHourlyRate() {
-    return userData.get("hourlyRate", defaultValue: 0);
   }
 }
 
 final hourlyRateProvider = NotifierProvider<HourlyRateNotifier, int>(() {
-  return HourlyRateNotifier(Hive.box('userData'));
+  return HourlyRateNotifier();
 });

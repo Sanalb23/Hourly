@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/styles/app_styles.dart';
+import 'package:hourly/enums/entry_filter_type/entry_filter_type.dart';
 import 'package:hourly/models/time_entry.dart';
 import 'package:hourly/screens/home_screen.dart';
 import 'package:path_provider/path_provider.dart';
@@ -20,6 +21,7 @@ void main() async {
 
   await Hive.initFlutter(dir.path);
   Hive.registerAdapter(TimeEntryAdapter());
+  Hive.registerAdapter(EntryFilterTypeAdapter());
 
   await Hive.openBox<TimeEntry>("timeEntriesBox");
   await Hive.openBox("userData");

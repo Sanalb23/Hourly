@@ -11,7 +11,7 @@ import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/common/styles/app_styles.dart';
 import 'package:hourly/providers/entry_notifier.dart';
 import 'package:hourly/providers/hourly_rate_notifier.dart';
-import 'package:hourly/widgets/stats_container.dart';
+import 'package:hourly/widgets/sections/stats_section/stats_container.dart';
 import 'package:hourly/widgets/time_text.dart';
 
 class StatsSection extends ConsumerWidget {
@@ -37,7 +37,7 @@ class TotalEarningsPanel extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(hourlyRateProvider);
-    final hourlyRate = ref.read(hourlyRateProvider.notifier);
+    final hourlyRate = ref.read(hourlyRateProvider.notifier).hourlyRate;
 
     final totalEarnings = ref
         .read(entriesProvider.notifier)
@@ -45,8 +45,7 @@ class TotalEarningsPanel extends ConsumerWidget {
         .fold<double>(
           0.0,
           (previousValue, element) =>
-              previousValue +
-              element.duration.toHoursDecimal() * hourlyRate.getHourlyRate(),
+              previousValue + element.duration.toHoursDecimal() * hourlyRate,
         );
 
     final totalEarningsString = totalEarnings.toStringAsFixed(0);
