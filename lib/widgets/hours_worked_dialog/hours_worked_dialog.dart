@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/models/time_entry.dart';
-import 'package:hourly/providers/entry_notifier.dart';
-import 'package:hourly/widgets/date_time_form.dart';
+import 'package:hourly/providers/main_content/entries_list_provider.dart';
+import 'package:hourly/widgets/hours_worked_dialog/form/date_time_form.dart';
 
 class HoursWorkedDialog extends ConsumerStatefulWidget {
-  final int? entryKey;
-  const HoursWorkedDialog({super.key, this.entryKey});
+  final (int, TimeEntry)? initEntry;
+  const HoursWorkedDialog({super.key, this.initEntry});
   @override
   ConsumerState<ConsumerStatefulWidget> createState() =>
       _HoursWorkedDialogState();
@@ -20,14 +20,14 @@ class _HoursWorkedDialogState extends ConsumerState<HoursWorkedDialog> {
   @override
   void initState() {
     super.initState();
-    entry = widget.entryKey == null
+    entry = widget.initEntry == null
         ? TimeEntry(date: DateTime.now(), hours: 0, minutes: 0)
-        : ref.read(entriesProvider.notifier).getTimeEntry(widget.entryKey!);
+        : widget.initEntry!.$2;
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = ref.read(entriesProvider.notifier);
+    final entriesProvider = ref.read(entriesListProvider.notifier);
 
     return AlertDialog(
       title: Text("Hours worked", style: context.tt.titleMedium),
@@ -44,10 +44,10 @@ class _HoursWorkedDialogState extends ConsumerState<HoursWorkedDialog> {
         ),
         TextButton(
           onPressed: () {
-            if (widget.entryKey == null) {
-              provider.addTimeEntry(entry);
+            if (widget.initEntry == null) {
+              entriesProvider.addEntry(entry);
             } else {
-              provider.updateTimeEntry(widget.entryKey!, entry);
+              entriesProvider.updateEntry(widget.initEntry!.$1, entry);
             }
 
             Navigator.pop(context);

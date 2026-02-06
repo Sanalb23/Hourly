@@ -9,13 +9,12 @@ import 'package:hourly/common/styles/app_styles.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/common/functions/show_hours_worked_dialog.dart';
 import 'package:hourly/models/time_entry.dart';
-import 'package:hourly/providers/entry_notifier.dart';
+import 'package:hourly/providers/main_content/entries_list_provider.dart';
 import 'package:hourly/widgets/time_text.dart';
 
 class TimeEntryItem extends ConsumerWidget {
-  final TimeEntry entry;
-  final int entryKey;
-  const TimeEntryItem({super.key, required this.entry, required this.entryKey});
+  final (int, TimeEntry) entry;
+  const TimeEntryItem({super.key, required this.entry});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,11 +34,11 @@ class TimeEntryItem extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                entry.date.toShortDateString(),
+                entry.$2.date.toShortDateString(),
                 style: context.tt.labelLarge,
               ),
               TimeText(
-                totalTime: entry.duration,
+                totalTime: entry.$2.duration,
                 textStyle: context.tt.displaySmall,
               ),
             ],
@@ -49,8 +48,7 @@ class TimeEntryItem extends ConsumerWidget {
             spacing: AppSpacing.mSpacing,
             children: [
               IconButton(
-                onPressed: () =>
-                    showHoursWorkedDialog(context, entryKey: entryKey),
+                onPressed: () => showHoursWorkedDialog(context, entry: entry),
                 icon: StandardIcon(
                   icon: Icons.edit_outlined,
                   color: Colors.teal,
@@ -60,8 +58,8 @@ class TimeEntryItem extends ConsumerWidget {
                 onPressed: () => _showDeleteConfirmationDialog(
                   context,
                   () => ref
-                      .read(entriesProvider.notifier)
-                      .removeTimeEntry(entryKey),
+                      .read(entriesListProvider.notifier)
+                      .removeEntry(entry.$1),
                 ),
                 icon: StandardIcon(
                   icon: Icons.delete_outline_rounded,

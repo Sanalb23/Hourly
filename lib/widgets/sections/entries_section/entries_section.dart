@@ -5,12 +5,12 @@ import 'package:hourly/common/app_icons/standard_icon.dart';
 import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/common/functions/show_hours_worked_dialog.dart';
-import 'package:hourly/providers/entry_notifier.dart';
-import 'package:hourly/widgets/sections/records_section/filter_list_button.dart';
-import 'package:hourly/widgets/sections/records_section/records_list.dart';
+import 'package:hourly/providers/main_content/entries_list_provider.dart';
+import 'package:hourly/widgets/sections/entries_section/filter_list_button.dart';
+import 'package:hourly/widgets/sections/entries_section/entries_list.dart';
 
-class RecordsSection extends StatelessWidget {
-  const RecordsSection({super.key});
+class EntriesSection extends StatelessWidget {
+  const EntriesSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +49,7 @@ class RecordsSection extends StatelessWidget {
         ),
         Divider(height: AppSpacing.mSpacing),
         FilterListButton(),
-        Expanded(child: RecordsList()),
+        Expanded(child: EntriesList()),
       ],
     );
   }
@@ -62,7 +62,7 @@ class _ClearAllButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return TextButton(
       onPressed: () => _showDeleteAllConfirmationDialog(context, () {
-        ref.read(entriesProvider.notifier).clearAllEntries();
+        ref.read(entriesListProvider.notifier).clearAllEntries();
       }),
       child: Row(
         children: [

@@ -5,33 +5,23 @@ import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/enums/entry_filter_type/entry_filter_type.dart';
-import 'package:hourly/providers/entry_notifier.dart';
-import 'package:hourly/providers/user_data_provider.dart';
+import 'package:hourly/providers/user_data/entries_date_filter_provider.dart';
 
-class FilterListButton extends ConsumerStatefulWidget {
+class FilterListButton extends ConsumerWidget {
   const FilterListButton({super.key});
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() =>
-      _FilterListButtonState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selectedFilter = ref.watch(entriesDateFilterProvider);
 
-class _FilterListButtonState extends ConsumerState<FilterListButton> {
-  late EntryFilterType selectedFilter = ref
-      .read(userDataProvider)
-      .selectedEntriesListFilter;
+    void setFilter(EntryFilterType filter) => ref
+        .read(entriesDateFilterProvider.notifier)
+        .updateEntriesDateFilter(filter);
 
-  void setFilter(EntryFilterType filter) => setState(() {
-    ref.read(entriesProvider.notifier).filterEntriesByDate(filter);
-    selectedFilter = filter;
-  });
+    Text label(String text) => Text(
+      text,
+      style: context.tt.labelLarge!.copyWith(color: AppColors.textPrimary),
+    );
 
-  Text label(String text) => Text(
-    text,
-    style: context.tt.labelLarge!.copyWith(color: AppColors.textPrimary),
-  );
-
-  @override
-  Widget build(BuildContext context) {
     return Row(
       children: [
         PopupMenuButton(

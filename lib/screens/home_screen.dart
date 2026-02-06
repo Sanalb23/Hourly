@@ -4,7 +4,7 @@ import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/styles/app_styles.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/widgets/sections/hourly_rate_section.dart';
-import 'package:hourly/widgets/sections/records_section/records_section.dart';
+import 'package:hourly/widgets/sections/entries_section/entries_section.dart';
 import 'package:hourly/widgets/sections/stats_section/stats_section.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -34,7 +34,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             HourlyRateSection(),
             StatsSection(),
-            Expanded(child: RecordsSection()),
+            Expanded(child: EntriesSection()),
           ],
         ),
       ),

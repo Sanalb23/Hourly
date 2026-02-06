@@ -5,7 +5,7 @@ import 'package:hourly/common/app_icons/standard_icon.dart';
 import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/common/styles/app_styles.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
-import 'package:hourly/providers/hourly_rate_notifier.dart';
+import 'package:hourly/providers/user_data/hourly_rate_provider.dart';
 
 class HourlyRateSection extends StatelessWidget {
   const HourlyRateSection({super.key});
@@ -34,14 +34,16 @@ class _HourlyRateInputFieldState extends ConsumerState<_HourlyRateInputField> {
   final TextEditingController _controller = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
+  void setText() {
+    final hourlyRate = ref.read(hourlyRateProvider);
+    _controller.text = hourlyRate != null ? hourlyRate.toString() : "";
+  }
+
   @override
   void initState() {
     super.initState();
 
-    _controller.text = ref
-        .read(hourlyRateProvider.notifier)
-        .hourlyRate
-        .toString();
+    setText();
   }
 
   @override
@@ -52,8 +54,6 @@ class _HourlyRateInputFieldState extends ConsumerState<_HourlyRateInputField> {
 
   @override
   Widget build(BuildContext context) {
-    ref.watch(hourlyRateProvider);
-
     void updateHourlyRate(String hourlyRate) {
       if (_formKey.currentState != null && _formKey.currentState!.validate()) {
         ref
@@ -95,7 +95,7 @@ class _HourlyRateInputFieldState extends ConsumerState<_HourlyRateInputField> {
         validator: (value) {
           void resetField() {
             setState(() {
-              _controller.text = "";
+              setText();
             });
           }
 
