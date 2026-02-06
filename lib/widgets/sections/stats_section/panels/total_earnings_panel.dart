@@ -63,8 +63,8 @@ class _EarningsTextState extends ConsumerState<_EarningsText>
 
   @override
   void dispose() {
-    super.dispose();
     _animationsController.dispose();
+    super.dispose();
   }
 
   @override
@@ -74,12 +74,14 @@ class _EarningsTextState extends ConsumerState<_EarningsText>
     String animatedText = "";
     Color animatedTextColor = Colors.green;
 
-    if (currentValue > lastValue) {
+    if (currentValue != lastValue) {
       final valueDiff = currentValue - lastValue;
 
-      animatedText = "+\$$valueDiff";
+      if (currentValue > lastValue) {
+        animatedText = "+\$$valueDiff";
 
-      _animationsController.forward(from: 0);
+        _animationsController.forward(from: 0);
+      }
 
       lastValue = currentValue;
     }
