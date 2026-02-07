@@ -20,27 +20,22 @@ class EntriesListNotifier extends Notifier<List<(int, TimeEntry)>> {
   List<(int, TimeEntry)> getEntries(EntryFilterType filter) {
     List<(int, TimeEntry)> getEntryKeysByTimeRange(EntryFilterType filter) {
       final allEntries = ref.read(entriesRepo).loadEntries();
-
-      List<(int, TimeEntry)> filterByNumberOfMonths(int months) {
-        final now = DateTime.now();
-        return allEntries
-            .where((x) => DateFunctions.monthsBetween(x.$2.date, now) < months)
-            .toList();
-      }
-
-      List<(int, TimeEntry)> filterByCurrentYear() {
-        final currYear = DateTime.now().year;
-
-        return allEntries.where((x) => x.$2.date.year == currYear).toList();
-      }
+      final now = DateTime.now();
 
       switch (filter) {
         case EntryFilterType.thisMonth:
-          return filterByNumberOfMonths(1);
+          return allEntries
+              .where(
+                (x) =>
+                    x.$2.date.year == now.year && x.$2.date.month == now.month,
+              )
+              .toList();
         case EntryFilterType.last3Months:
-          return filterByNumberOfMonths(3);
+          return allEntries
+              .where((x) => DateFunctions.monthsBetween(x.$2.date, now) < 3)
+              .toList();
         case EntryFilterType.yearToDate:
-          return filterByCurrentYear();
+          return allEntries.where((x) => x.$2.date.year == now.year).toList();
         case EntryFilterType.allTime:
           return allEntries;
       }
