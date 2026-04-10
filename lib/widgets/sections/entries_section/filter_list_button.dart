@@ -6,6 +6,7 @@ import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/enums/entry_filter_type/entry_filter_type.dart';
 import 'package:hourly/providers/user_data/entries_date_filter_provider.dart';
+import 'package:year_month_picker/year_month_picker.dart';
 
 class FilterListButton extends ConsumerWidget {
   const FilterListButton({super.key});
@@ -58,6 +59,19 @@ class FilterListButton extends ConsumerWidget {
               value: EntryFilterType.allTime,
               onTap: () => setFilter(EntryFilterType.allTime),
               child: label("All time"),
+            ),
+            PopupMenuItem<EntryFilterType>(
+              value: EntryFilterType.byMonth,
+              onTap: () =>
+                  showYearMonthPickerDialog(
+                    backgroundColor: AppColors.surface1,
+                    context: context,
+                    lastYear: 2100,
+                    firstYear: 2000,
+                  ).then((value) {
+                    // TODO: implement filter by month logic
+                  }),
+              child: label("By month"),
             ),
           ],
         ),
