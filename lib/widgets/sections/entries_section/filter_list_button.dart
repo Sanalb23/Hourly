@@ -5,6 +5,7 @@ import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/styles/app_spacing.dart';
 import 'package:hourly/enums/entry_filter_type/entry_filter_type.dart';
+import 'package:hourly/providers/main_content/selected_month_provider.dart';
 import 'package:hourly/providers/user_data/entries_date_filter_provider.dart';
 import 'package:year_month_picker/year_month_picker.dart';
 
@@ -69,7 +70,12 @@ class FilterListButton extends ConsumerWidget {
                     lastYear: 2100,
                     firstYear: 2000,
                   ).then((value) {
-                    // TODO: implement filter by month logic
+                    if (value != null) {
+                      setFilter(EntryFilterType.byMonth);
+                      ref
+                          .read(selectedMonthProvider.notifier)
+                          .updateSelectedMonth(value.year, value.month);
+                    }
                   }),
               child: label("By month"),
             ),
