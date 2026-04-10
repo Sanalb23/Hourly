@@ -38,6 +38,8 @@ class EntriesListNotifier extends Notifier<List<(int, TimeEntry)>> {
           return allEntries.where((x) => x.$2.date.year == now.year).toList();
         case EntryFilterType.allTime:
           return allEntries;
+        default:
+          return allEntries;
       }
     }
 

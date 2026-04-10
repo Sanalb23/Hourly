@@ -76,5 +76,7 @@ String _selectedFilterText(EntryFilterType value) {
       return "Year to date";
     case EntryFilterType.allTime:
       return "All time";
+    case EntryFilterType.byMonth:
+      return "By month";
   }
 }

@@ -21,6 +21,8 @@ class EntryFilterTypeAdapter extends TypeAdapter<EntryFilterType> {
         return EntryFilterType.yearToDate;
       case 3:
         return EntryFilterType.allTime;
+      case 4:
+        return EntryFilterType.byMonth;
       default:
         return EntryFilterType.thisMonth;
     }
@@ -40,6 +42,9 @@ class EntryFilterTypeAdapter extends TypeAdapter<EntryFilterType> {
         break;
       case EntryFilterType.allTime:
         writer.writeByte(3);
+        break;
+      case EntryFilterType.byMonth:
+        writer.writeByte(4);
         break;
     }
   }

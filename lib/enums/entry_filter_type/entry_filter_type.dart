@@ -12,4 +12,6 @@ enum EntryFilterType {
   yearToDate,
   @HiveField(3)
   allTime,
+  @HiveField(4)
+  byMonth,
 }
