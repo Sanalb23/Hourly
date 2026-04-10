@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hourly/common/functions/date_functions.dart';
 import 'package:hourly/enums/entry_filter_type/entry_filter_type.dart';
 import 'package:hourly/models/time_entry.dart';
+import 'package:hourly/providers/main_content/selected_month_provider.dart';
 import 'package:hourly/providers/user_data/entries_date_filter_provider.dart';
 import 'package:hourly/repositories/hive_entry_repository.dart';
 
@@ -38,8 +39,11 @@ class EntriesListNotifier extends Notifier<List<(int, TimeEntry)>> {
           return allEntries.where((x) => x.$2.date.year == now.year).toList();
         case EntryFilterType.allTime:
           return allEntries;
-        default:
-          return allEntries;
+        case EntryFilterType.byMonth:
+          final (year, month) = ref.watch(selectedMonthProvider);
+          return allEntries
+              .where((x) => x.$2.date.year == year && x.$2.date.month == month)
+              .toList();
       }
     }
 
