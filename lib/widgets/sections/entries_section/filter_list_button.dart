@@ -77,7 +77,7 @@ class FilterListButton extends ConsumerWidget {
                           .updateSelectedMonth(value.year, value.month);
                     }
                   }),
-              child: label("By month"),
+              child: label("Select month"),
             ),
           ],
         ),
