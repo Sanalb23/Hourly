@@ -24,6 +24,38 @@ class FilterListButton extends ConsumerWidget {
       style: context.tt.labelLarge!.copyWith(color: AppColors.textPrimary),
     );
 
+    String _selectedFilterText(EntryFilterType value) {
+      switch (value) {
+        case EntryFilterType.thisMonth:
+          return "This month";
+        case EntryFilterType.last3Months:
+          return "Last 3 months";
+        case EntryFilterType.yearToDate:
+          return "Year to date";
+        case EntryFilterType.allTime:
+          return "All time";
+        case EntryFilterType.byMonth:
+          final selectedMonth = ref.watch(selectedMonthProvider);
+
+          final months = [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
+          ];
+
+          return "${months[selectedMonth.$2 - 1]} ${selectedMonth.$1}";
+      }
+    }
+
     return Row(
       children: [
         PopupMenuButton(
@@ -83,20 +115,5 @@ class FilterListButton extends ConsumerWidget {
         ),
       ],
     );
-  }
-}
-
-String _selectedFilterText(EntryFilterType value) {
-  switch (value) {
-    case EntryFilterType.thisMonth:
-      return "This month";
-    case EntryFilterType.last3Months:
-      return "Last 3 months";
-    case EntryFilterType.yearToDate:
-      return "Year to date";
-    case EntryFilterType.allTime:
-      return "All time";
-    case EntryFilterType.byMonth:
-      return "By month";
   }
 }
