@@ -34,6 +34,7 @@ class TimePicker extends StatelessWidget {
           spacing: AppSpacing.sSpacing,
           alignment: Alignment.center,
           isForce2Digits: true,
+          minutesInterval: 15,
           onTimeChange: (value) => form.onDateTimeChanged.call(
             form.entry.copyWith(
               duration: Duration(hours: value.hour, minutes: value.minute),
