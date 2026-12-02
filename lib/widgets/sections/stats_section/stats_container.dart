@@ -43,7 +43,13 @@ class StatsContainer extends StatelessWidget {
                 spacing: AppSpacing.sSpacing,
                 children: [
                   SmallIcon(icon: icon),
-                  Text(title, style: context.tt.labelLarge),
+                  Flexible(
+                    child: Text(
+                      title,
+                      style: context.tt.labelLarge,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                 ],
               ),
               Spacer(),

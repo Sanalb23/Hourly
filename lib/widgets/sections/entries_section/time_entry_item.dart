@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hourly/common/extensions/date_extensions.dart';
@@ -34,7 +35,7 @@ class TimeEntryItem extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                entry.$2.date.toShortDateString(),
+                entry.$2.date.toShortDateString(context: context),
                 style: context.tt.labelLarge,
               ),
               TimeText(
@@ -82,21 +83,27 @@ Future<void> _showDeleteConfirmationDialog(
     context: context,
     builder: (BuildContext context) {
       return AlertDialog(
-        title: Text('Delete Record', style: context.tt.titleMedium),
+        title: Text(
+          context.tr('dialogs.delete_record.title'),
+          style: context.tt.titleMedium,
+        ),
         content: Text(
-          'Are you sure you want to delete this record?',
+          context.tr('dialogs.delete_record.content'),
           style: context.tt.bodyLarge,
         ),
         actions: [
           TextButton(
-            child: Text('Cancel', style: context.tt.labelLarge),
+            child: Text(
+              context.tr('common.cancel'),
+              style: context.tt.labelLarge,
+            ),
             onPressed: () {
               Navigator.of(context).pop();
             },
           ),
           TextButton(
             child: Text(
-              'Delete',
+              context.tr('common.delete'),
               style: context.tt.labelLarge!.copyWith(
                 color: AppColors.accentDestructive,
               ),

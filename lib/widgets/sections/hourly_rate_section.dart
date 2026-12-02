@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hourly/common/styles/app_colors.dart';
@@ -16,7 +17,7 @@ class HourlyRateSection extends StatelessWidget {
       spacing: AppSpacing.sSpacing,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text("YOUR HOURLY RATE", style: context.tt.labelLarge),
+        Text(context.tr('hourly_rate.title'), style: context.tt.labelLarge),
         const _HourlyRateInputField(),
       ],
     );
@@ -106,15 +107,15 @@ class _HourlyRateInputFieldState extends ConsumerState<_HourlyRateInputField> {
                 return null;
               } else {
                 resetField();
-                return "Please enter a valid number";
+                return context.tr('hourly_rate.validation.invalid_number');
               }
             } catch (e) {
               resetField();
-              return "Please enter a valid number";
+              return context.tr('hourly_rate.validation.invalid_number');
             }
           }
           resetField();
-          return "You must enter a number";
+          return context.tr('hourly_rate.validation.required');
         },
       ),
     );

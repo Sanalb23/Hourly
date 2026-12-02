@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hourly/common/styles/app_colors.dart';
@@ -20,7 +21,13 @@ class EntriesSection extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text("RECENT RECORDS", style: context.tt.titleMedium),
+            Flexible(
+              child: Text(
+                context.tr('entries.title'),
+                style: context.tt.titleMedium,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
             Row(
               children: [
                 TextButton(
@@ -34,7 +41,7 @@ class EntriesSection extends StatelessWidget {
                         color: AppColors.textPrimary,
                       ),
                       Text(
-                        "New shift",
+                        context.tr('entries.new_shift'),
                         style: context.tt.labelLarge!.copyWith(
                           color: AppColors.textPrimary,
                         ),
@@ -71,7 +78,7 @@ class _ClearAllButton extends ConsumerWidget {
             color: AppColors.accentDestructive,
           ),
           Text(
-            "Clear All",
+            context.tr('entries.clear_all'),
             style: context.tt.labelLarge!.copyWith(
               color: AppColors.accentDestructive,
             ),
@@ -90,21 +97,27 @@ Future<void> _showDeleteAllConfirmationDialog(
     context: context,
     builder: (BuildContext context) {
       return AlertDialog(
-        title: Text('Delete Records', style: context.tt.titleMedium),
+        title: Text(
+          context.tr('dialogs.delete_all.title'),
+          style: context.tt.titleMedium,
+        ),
         content: Text(
-          'Are you sure you want to delete all records?',
+          context.tr('dialogs.delete_all.content'),
           style: context.tt.bodyLarge,
         ),
         actions: [
           TextButton(
-            child: Text('Cancel', style: context.tt.labelLarge),
+            child: Text(
+              context.tr('common.cancel'),
+              style: context.tt.labelLarge,
+            ),
             onPressed: () {
               Navigator.of(context).pop();
             },
           ),
           TextButton(
             child: Text(
-              'Delete',
+              context.tr('common.delete'),
               style: context.tt.labelLarge!.copyWith(
                 color: AppColors.accentDestructive,
               ),

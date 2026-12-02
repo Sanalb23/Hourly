@@ -32,6 +32,11 @@ Built as a small, self-contained application for personal use, with local persis
   - All data is stored locally
   - No external database or cloud sync
 
+- **Localization**
+  - Multi-language support in English and Spanish
+  - Automatically follows the device language (with English fallback)
+  - Quick language toggle in the app bar (persisted automatically)
+
 ---
 
 ## Technical Notes
@@ -39,6 +44,7 @@ Built as a small, self-contained application for personal use, with local persis
 - State is managed with Riverpod
 - Persistence is handled via Hive behind repository abstractions
 - Calculations are derived from application state
+- Localization is handled with `easy_localization` using JSON translation files in `lib/assets/translations/`
 
 ---
 
@@ -62,6 +68,9 @@ Active personal project.
 
 **UI**
 - Custom animated UI components
+
+**Localization**
+- easy_localization (English & Spanish)
 
 ---
 

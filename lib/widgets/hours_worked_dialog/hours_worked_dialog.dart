@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hourly/common/styles/app_colors.dart';
@@ -30,7 +31,10 @@ class _HoursWorkedDialogState extends ConsumerState<HoursWorkedDialog> {
     final entriesProvider = ref.read(entriesListProvider.notifier);
 
     return AlertDialog(
-      title: Text("Hours worked", style: context.tt.titleMedium),
+      title: Text(
+        context.tr('dialogs.hours_worked.title'),
+        style: context.tt.titleMedium,
+      ),
       content: DateTimeForm(
         onDateTimeChanged: (newEntry) => setState(() {
           entry = newEntry;
@@ -40,7 +44,7 @@ class _HoursWorkedDialogState extends ConsumerState<HoursWorkedDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text("Cancel", style: context.tt.labelLarge),
+          child: Text(context.tr('common.cancel'), style: context.tt.labelLarge),
         ),
         TextButton(
           onPressed: () {
@@ -53,7 +57,7 @@ class _HoursWorkedDialogState extends ConsumerState<HoursWorkedDialog> {
             Navigator.pop(context);
           },
           child: Text(
-            "Confirm",
+            context.tr('common.confirm'),
             style: context.tt.labelLarge!.copyWith(
               color: AppColors.accentPrimary,
             ),

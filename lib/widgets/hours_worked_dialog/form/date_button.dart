@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:hourly/common/extensions/date_extensions.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
@@ -34,7 +35,9 @@ class DateButton extends StatelessWidget {
         ),
       ),
       child: Text(
-        isToday ? "Today" : date.toShortDateString(),
+        isToday
+            ? context.tr('dates.today')
+            : date.toShortDateString(context: context),
         style: context.tt.bodyLarge,
       ),
     );
@@ -50,6 +53,7 @@ Future<void> _selectDate(
 
   final DateTime? pickedDate = await showDatePicker(
     context: context,
+    locale: context.locale,
     initialDate: initDate,
     firstDate: DateTime(DateTime.now().subtract(Duration(days: 365)).year),
     lastDate: DateTime(DateTime.now().add(Duration(days: 365)).year),

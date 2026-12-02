@@ -1,0 +1,71 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "change_language": "Change language"
+  },
+  "hourly_rate": {
+    "title": "YOUR HOURLY RATE",
+    "validation": {
+      "invalid_number": "Please enter a valid number",
+      "required": "You must enter a number"
+    }
+  },
+  "stats": {
+    "total_time": "TOTAL TIME",
+    "earnings": "EARNINGS"
+  },
+  "entries": {
+    "title": "RECENT RECORDS",
+    "new_shift": "New shift",
+    "clear_all": "Clear All"
+  },
+  "filters": {
+    "tooltip": "Filter by date",
+    "this_month": "This month",
+    "last_3_months": "Last 3 months",
+    "year_to_date": "Year to date",
+    "all_time": "All time",
+    "select_month": "Select month"
+  },
+  "dialogs": {
+    "hours_worked": {
+      "title": "Hours worked"
+    },
+    "delete_record": {
+      "title": "Delete Record",
+      "content": "Are you sure you want to delete this record?"
+    },
+    "delete_all": {
+      "title": "Delete Records",
+      "content": "Are you sure you want to delete all records?"
+    }
+  },
+  "dates": {
+    "today": "Today",
+    "days": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "months": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Aug",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dec"
+    }
+  }
+}

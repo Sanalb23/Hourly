@@ -9,6 +9,7 @@ environment:
 dependencies:
   animated_text_lerp: ^2.0.0
   automatic_animated_list: ^1.1.0
+  easy_localization: ^3.0.8
   flex_color_scheme: ^8.4.0
   flutter:
     sdk: flutter
@@ -32,3 +33,4 @@ flutter:
   uses-material-design: true
   assets:
     - lib/assets/icon/icon_foreground.png
+    - lib/assets/translations/

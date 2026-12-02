@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hourly/providers/main_content/total_time_provider.dart';
@@ -14,7 +15,7 @@ class TotalTimePanel extends ConsumerWidget {
     return StatsContainer(
       content: TimeText(totalTime: totalTime),
 
-      title: "TOTAL TIME",
+      title: context.tr('stats.total_time'),
       icon: Icons.access_time_rounded,
     );
   }

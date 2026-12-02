@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hourly/common/app_icons/standard_icon.dart';
+import 'package:hourly/common/extensions/date_extensions.dart';
 import 'package:hourly/common/extensions/theme_extensions.dart';
 import 'package:hourly/common/styles/app_colors.dart';
 import 'package:hourly/common/styles/app_spacing.dart';
@@ -24,35 +26,24 @@ class FilterListButton extends ConsumerWidget {
       style: context.tt.labelLarge!.copyWith(color: AppColors.textPrimary),
     );
 
-    String _selectedFilterText(EntryFilterType value) {
+    String selectedFilterText(EntryFilterType value) {
       switch (value) {
         case EntryFilterType.thisMonth:
-          return "This month";
+          return context.tr('filters.this_month');
         case EntryFilterType.last3Months:
-          return "Last 3 months";
+          return context.tr('filters.last_3_months');
         case EntryFilterType.yearToDate:
-          return "Year to date";
+          return context.tr('filters.year_to_date');
         case EntryFilterType.allTime:
-          return "All time";
+          return context.tr('filters.all_time');
         case EntryFilterType.byMonth:
           final selectedMonth = ref.watch(selectedMonthProvider);
+          final monthLabel = localizedShortMonth(
+            selectedMonth.$2,
+            context: context,
+          );
 
-          final months = [
-            "Jan",
-            "Feb",
-            "Mar",
-            "Apr",
-            "May",
-            "Jun",
-            "Jul",
-            "Aug",
-            "Sep",
-            "Oct",
-            "Nov",
-            "Dec",
-          ];
-
-          return "${months[selectedMonth.$2 - 1]} ${selectedMonth.$1}";
+          return "$monthLabel ${selectedMonth.$1}";
       }
     }
 
@@ -64,34 +55,34 @@ class FilterListButton extends ConsumerWidget {
             children: [
               const StandardIcon(icon: Icons.filter_list_rounded),
               Text(
-                _selectedFilterText(selectedFilter),
+                selectedFilterText(selectedFilter),
                 style: context.tt.labelLarge,
               ),
             ],
           ),
-          tooltip: "Filter by date",
+          tooltip: context.tr('filters.tooltip'),
           initialValue: selectedFilter,
           color: AppColors.surface1,
           itemBuilder: (context) => <PopupMenuItem<EntryFilterType>>[
             PopupMenuItem<EntryFilterType>(
               value: EntryFilterType.thisMonth,
               onTap: () => setFilter(EntryFilterType.thisMonth),
-              child: label("This month"),
+              child: label(context.tr('filters.this_month')),
             ),
             PopupMenuItem<EntryFilterType>(
               value: EntryFilterType.last3Months,
               onTap: () => setFilter(EntryFilterType.last3Months),
-              child: label("Last 3 months"),
+              child: label(context.tr('filters.last_3_months')),
             ),
             PopupMenuItem<EntryFilterType>(
               value: EntryFilterType.yearToDate,
               onTap: () => setFilter(EntryFilterType.yearToDate),
-              child: label("Year to date"),
+              child: label(context.tr('filters.year_to_date')),
             ),
             PopupMenuItem<EntryFilterType>(
               value: EntryFilterType.allTime,
               onTap: () => setFilter(EntryFilterType.allTime),
-              child: label("All time"),
+              child: label(context.tr('filters.all_time')),
             ),
             PopupMenuItem<EntryFilterType>(
               value: EntryFilterType.byMonth,
@@ -99,6 +90,7 @@ class FilterListButton extends ConsumerWidget {
                   showYearMonthPickerDialog(
                     backgroundColor: AppColors.surface1,
                     context: context,
+                    locale: context.locale,
                     lastYear: 2100,
                     firstYear: 2000,
                   ).then((value) {
@@ -109,7 +101,7 @@ class FilterListButton extends ConsumerWidget {
                           .updateSelectedMonth(value.year, value.month);
                     }
                   }),
-              child: label("Select month"),
+              child: label(context.tr('filters.select_month')),
             ),
           ],
         ),

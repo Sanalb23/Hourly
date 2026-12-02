@@ -1,0 +1,71 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "delete": "Eliminar",
+    "change_language": "Cambiar idioma"
+  },
+  "hourly_rate": {
+    "title": "TU TARIFA POR HORA",
+    "validation": {
+      "invalid_number": "Por favor ingresa un número válido",
+      "required": "Debes ingresar un número"
+    }
+  },
+  "stats": {
+    "total_time": "TIEMPO TOTAL",
+    "earnings": "GANANCIAS"
+  },
+  "entries": {
+    "title": "REGISTROS RECIENTES",
+    "new_shift": "Nuevo turno",
+    "clear_all": "Borrar todo"
+  },
+  "filters": {
+    "tooltip": "Filtrar por fecha",
+    "this_month": "Este mes",
+    "last_3_months": "Últimos 3 meses",
+    "year_to_date": "Este año",
+    "all_time": "Todo el tiempo",
+    "select_month": "Seleccionar mes"
+  },
+  "dialogs": {
+    "hours_worked": {
+      "title": "Horas trabajadas"
+    },
+    "delete_record": {
+      "title": "Eliminar registro",
+      "content": "¿Estás seguro de que quieres eliminar este registro?"
+    },
+    "delete_all": {
+      "title": "Eliminar registros",
+      "content": "¿Estás seguro de que quieres eliminar todos los registros?"
+    }
+  },
+  "dates": {
+    "today": "Hoy",
+    "days": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mié",
+      "thu": "Jue",
+      "fri": "Vie",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "months": {
+      "jan": "Ene",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Abr",
+      "may": "May",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Ago",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dic"
+    }
+  }
+}
