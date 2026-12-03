@@ -28,34 +28,32 @@ class EntriesSection extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            Row(
-              children: [
-                TextButton(
-                  onPressed: () {
-                    showHoursWorkedDialog(context);
-                  },
-                  child: Row(
-                    children: [
-                      StandardIcon(
-                        icon: Icons.add_rounded,
-                        color: AppColors.textPrimary,
-                      ),
-                      Text(
-                        context.tr('entries.new_shift'),
-                        style: context.tt.labelLarge!.copyWith(
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                    ],
+            TextButton(
+              onPressed: () {
+                showHoursWorkedDialog(context);
+              },
+              child: Row(
+                children: [
+                  StandardIcon(
+                    icon: Icons.add_rounded,
+                    color: AppColors.textPrimary,
                   ),
-                ),
-                _ClearAllButton(),
-              ],
+                  Text(
+                    context.tr('entries.new_shift'),
+                    style: context.tt.labelLarge!.copyWith(
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
         Divider(height: AppSpacing.mSpacing),
-        FilterListButton(),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [FilterListButton(), _ClearAllButton()],
+        ),
         Expanded(child: EntriesList()),
       ],
     );
